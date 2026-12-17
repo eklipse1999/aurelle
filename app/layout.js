@@ -24,6 +24,8 @@ export const metadata = {
     locale: 'en_US',
   },
   twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESC },
+  // Proves to Google Search Console that we own the site.
+  verification: { google: 'r_DGckDAZV93T52MNJ0fEwfhhoJlgkgbrutQirVHn9k' },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#efedea' };
