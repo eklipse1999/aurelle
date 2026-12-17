@@ -53,6 +53,18 @@ Everything is saved in the browser (localStorage). No real orders or payments.
 | `/insights` | Marketing analytics |
 | `/credits` | Photo credits |
 
+## Search engine optimisation (SEO)
+
+Live site: https://aurelle-delta-nine.vercel.app
+
+- **Titles and descriptions**: every page has its own title, description and canonical link (`app/layout.js`, `app/*/layout.js`). Product pages build theirs from the product data.
+- **Server-rendered content**: the home, shop and product pages send their full text in the first HTML, so search engines can read it without running JavaScript. All 10 product pages are built ahead of time.
+- **Sitemap and robots**: `/sitemap.xml` lists every public page and product image; `/robots.txt` points crawlers to it.
+- **Structured data (JSON-LD)**: Organization and WebSite on every page; Product and breadcrumb data on each product page. Ratings are left out on purpose, as they are not from real buyers.
+- **Social sharing**: Open Graph and Twitter tags, with a 1200×630 share image (`app/opengraph-image.jpg`) and product photos for product links.
+- **Private pages**: bag, checkout, order and insights are marked `noindex`.
+- **Google Search Console**: the site is verified (meta tag in `app/layout.js`, do not remove it) and the sitemap is submitted.
+
 ## Photos
 
 All product photos are free CC0 images from [StockSnap.io](https://stocksnap.io), stored in `public/images`. See the `/credits` page for each photographer.
