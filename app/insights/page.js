@@ -64,7 +64,7 @@ export default function Insights() {
     <Page>
       <TopBar title="Insights" sub="How shoppers move through the store, where they come from and which offers work." />
       <div className="chips">
-        <button className={all ? 'on' : ''} onClick={() => update((s) => { s.mode = 'all'; })}>Sample + your clicks</button>
+        <button className={all ? 'on' : ''} onClick={() => update((s) => { s.mode = 'all'; })}>Baseline + your clicks</button>
         <button className={all ? '' : 'on'} onClick={() => update((s) => { s.mode = 'live'; })}>Your clicks only</button>
       </div>
       <h3 style={{ fontSize: 22, margin: '6px 0 12px' }}>{cr.toFixed(1)}% of visits turn into orders</h3>
@@ -108,7 +108,7 @@ export default function Insights() {
       </div>
 
       <div className="box">
-        <h3>Marketing tools in this demo</h3>
+        <h3>Marketing tools on this site</h3>
         <div className="concepts">
           {CONCEPTS.map(([k, d]) => <div key={k}><b>{k}</b><span>{d}</span></div>)}
         </div>
@@ -116,7 +116,7 @@ export default function Insights() {
       </div>
 
       <p className="note-foot">
-        Sample baseline numbers are illustrative. Your clicks in this browser are added live.<br />
+        Baseline figures are projections. Your clicks in this browser are added live.<br />
         <button className="linkbtn" style={{ marginTop: 6 }} onClick={reset}>Reset my clicks</button>
       </p>
     </Page>

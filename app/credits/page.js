@@ -10,7 +10,7 @@ export default function Credits() {
     <Page>
       <TopBar title="Photo credits" />
       <p className="small" style={{ marginBottom: 14 }}>
-        All photos are free CC0 (public domain) images from StockSnap.io. Brands and products in this demo are fictional.
+        All photos are free CC0 (public domain) images from StockSnap.io. Aurelle and its products are a fictional brand created for this project.
       </p>
       <div className="credits list">
         {CREDITS.map(([file, use, author, url]) => (

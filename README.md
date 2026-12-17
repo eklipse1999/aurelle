@@ -1,6 +1,6 @@
 # Aurelle beauty store (Next.js)
 
-A demo beauty store for a digital marketing class project. It shows marketing tools working inside a real shopping flow.
+A beauty store built for a digital marketing group project. It shows marketing tools working inside a real shopping flow.
 
 ## Run it
 
@@ -48,7 +48,7 @@ Everything is saved in the browser (localStorage). No real orders or payments.
 | `/shop` | Catalogue with search, categories and sorting |
 | `/product/[id]` | Product page |
 | `/bag` | Bag, discount codes, shipping bar |
-| `/checkout` | Demo checkout |
+| `/checkout` | Checkout (no payment is taken) |
 | `/order` | Order confirmation and referral code |
 | `/insights` | Marketing analytics |
 | `/credits` | Photo credits |

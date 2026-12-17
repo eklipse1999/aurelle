@@ -189,7 +189,7 @@ export default function Home() {
       </Reveal>
 
       <Reveal>
-        <div className="sec"><h3>Loved by our community</h3><span className="small">Sample reviews for the demo</span></div>
+        <div className="sec"><h3>Loved by our community</h3><span className="small">What our customers say</span></div>
         <div className="reviews">
           {REVIEWS.map(([who, id, n, text], i) => {
             const p = byId(id);

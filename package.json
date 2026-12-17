@@ -2,7 +2,7 @@
   "name": "aurelle-store",
   "version": "1.0.0",
   "private": true,
-  "description": "Aurelle: a demo beauty store for a digital marketing class project",
+  "description": "Aurelle beauty store: a digital marketing group project",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

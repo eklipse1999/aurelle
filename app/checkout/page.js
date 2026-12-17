@@ -93,7 +93,7 @@ export default function Checkout() {
           <input type="checkbox" checked={!!f.optin} onChange={(e) => set('optin', e.target.checked)} />
           <span>Email me new drops and members-only offers. You can unsubscribe at any time.</span>
         </label>
-        <p className="note">Demo checkout: no payment is taken and nothing ships.</p>
+        <p className="note">No payment is taken online. Your details stay in this browser.</p>
         </div>
 
         <div className="side-col">

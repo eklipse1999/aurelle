@@ -7,7 +7,7 @@ const outfit = Outfit({ subsets: ['latin'], weight: ['300', '400', '500', '600',
 
 export const metadata = {
   title: 'Aurelle beauty store',
-  description: 'A demo beauty store for a digital marketing class project.',
+  description: 'Gentle, hard-working skincare and makeup for every day.',
 };
 
 export const viewport = { width: 'device-width', initialScale: 1 };

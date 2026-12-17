@@ -59,7 +59,7 @@ export default function Shell({ children }) {
           <div className="wrap foot-in">
             <div className="foot-brand">
               <div className="brand"><span className="mark"><Icon name="mark" /></span><span>Aurelle</span></div>
-              <p>Gentle, hard-working beauty for every day. A demo store for a digital marketing class project: products, prices and reviews are sample data, and no real orders or payments are taken.</p>
+              <p>Gentle, hard-working beauty for every day.</p>
             </div>
             <div className="foot-col">
               <h4>Shop</h4>
@@ -78,8 +78,8 @@ export default function Shell({ children }) {
             </div>
           </div>
           <div className="wrap foot-base">
-            <span>© {new Date().getFullYear()} Aurelle demo</span>
-            <span>Codes to try: GLOW15 · WELCOME10 · FREESHIP</span>
+            <span>© {new Date().getFullYear()} Aurelle Beauty. All rights reserved.</span>
+            <span>Use GLOW15 for 15% off your first order</span>
           </div>
         </footer>
       )}
