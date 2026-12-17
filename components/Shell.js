@@ -29,6 +29,10 @@ export default function Shell({ children }) {
   const n = totals(S).n;
   const on = activeTab(path);
   const home = path === '/';
+  // Store pages render on the server too, so search engines get the full content in the HTML.
+  // Personal pages (bag, checkout, order, insights) wait for the saved cart to load first.
+  const pub = home || path === '/shop' || path === '/credits' || path.startsWith('/product/');
+  const show = ready || pub;
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -52,9 +56,9 @@ export default function Shell({ children }) {
 
       {!home && <div className={'hdr-bar' + (scrolled ? ' scrolled' : '')}><div className="wrap"><Header /></div></div>}
 
-      <main className={home ? 'wrap home' : 'wrap'}>{ready ? children : null}</main>
+      <main className={home ? 'wrap home' : 'wrap'}>{show ? children : null}</main>
 
-      {ready && (
+      {show && (
         <footer className="foot">
           <div className="wrap foot-in">
             <div className="foot-brand">

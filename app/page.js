@@ -127,7 +127,7 @@ export default function Home() {
           </button>
         </div>
         <div className="strip m ent" style={{ '--i': 5 }}>
-          <Link href={`/product/${hero.id}`} className="thumb"><Image src={img(hero.id)} alt="" fill sizes="44px" /></Link>
+          <Link href={`/product/${hero.id}`} className="thumb" aria-label={hero.name} tabIndex={-1}><Image src={img(hero.id)} alt="" fill sizes="44px" /></Link>
           <Link href={`/product/${hero.id}`} className="who"><b>{hero.name}</b><small>0:23 · @aurelle.beauty</small></Link>
           <b className="pr">{money(hero.price)}</b>
           <button className="pill sm" onClick={() => addCart(hero.id, 0, 1)}>Add</button>
@@ -175,7 +175,7 @@ export default function Home() {
             {routine.map(([step, p], i) => (
               <li key={p.id}>
                 <span className="n">{i + 1}</span>
-                <Link href={`/product/${p.id}`} className="st-im" style={{ '--tone': p.tone }}><Image src={img(p.id)} alt="" fill sizes="64px" /></Link>
+                <Link href={`/product/${p.id}`} className="st-im" style={{ '--tone': p.tone }} aria-label={p.name} tabIndex={-1}><Image src={img(p.id)} alt="" fill sizes="64px" /></Link>
                 <div className="st-tx"><small>{step}</small><Link href={`/product/${p.id}`}>{p.name}</Link></div>
                 <b>{money(p.price)}</b>
               </li>

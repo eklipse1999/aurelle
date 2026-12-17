@@ -12,16 +12,20 @@ import { PRODUCTS, byId, img, money, priceOf } from '@/lib/data';
 export default function Product() {
   const { id } = useParams();
   const router = useRouter();
-  const { S, update, track, addCart, toggleFav } = useStore();
+  const { S, ready, update, track, addCart, toggleFav } = useStore();
   const [qty, setQty] = useState(1);
   const [more, setMore] = useState(false);
   const p = byId(id);
 
   useEffect(() => {
-    if (p) track('pviews', p.id);
     setQty(1);
     setMore(false);
-  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [id]);
+
+  // Count the view once saved data has loaded, so the count is not overwritten.
+  useEffect(() => {
+    if (ready && p) track('pviews', p.id);
+  }, [id, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!p) {
     return (

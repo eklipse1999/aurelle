@@ -7,8 +7,8 @@ import { useStore } from './StoreProvider';
 import { totals } from '@/lib/data';
 
 // Mobile: back button, centred title, one action on the right (like the Details and Search screens).
-// Desktop: a large page title instead.
-export default function TopBar({ title, back = true, right, sub }) {
+// Desktop: a large page title instead (heading, if given, replaces the short title there).
+export default function TopBar({ title, heading, back = true, right, sub }) {
   const router = useRouter();
   const { S } = useStore();
   const n = totals(S).n;
@@ -30,7 +30,7 @@ export default function TopBar({ title, back = true, right, sub }) {
         )}
       </div>
       <div className="pgt">
-        <h1>{title}</h1>
+        <h1>{heading || title}</h1>
         {sub && <p>{sub}</p>}
       </div>
     </>

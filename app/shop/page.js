@@ -32,7 +32,7 @@ export default function Shop() {
 
   return (
     <Page>
-      <TopBar title="Search" sub="Skincare, makeup, hair, body and fragrance."
+      <TopBar title="Search" heading="Shop skincare, makeup and fragrance" sub="Serums, SPF, lip tint, hair oil, body butter and more."
         right={<button className="ib" onClick={() => input.current?.focus()} aria-label="Search"><Icon name="search" /></button>} />
 
       <div className="tabs" role="tablist">
