@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { byId } from '@/lib/data';
+import { byId, THEMES } from '@/lib/data';
 
 const KEY = 'aurelle-next-v1';
 
@@ -95,9 +95,23 @@ export default function StoreProvider({ children }) {
     if (ready) track('visits');
   }, [ready, track]);
 
-  // Apply the colour theme to the page.
+  // Apply the colour theme to the page, and tint the tab icon to match.
   useEffect(() => {
-    if (ready) document.documentElement.dataset.theme = S.theme || 'sand';
+    if (!ready) return;
+    const theme = S.theme || 'sand';
+    document.documentElement.dataset.theme = theme;
+    const colour = (THEMES.find(([k]) => k === theme) || THEMES[0])[2];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${colour}"/><g fill="#fff" transform="translate(32 32) scale(1.9) translate(-12 -12)"><circle cx="8" cy="8" r="4.6"/><circle cx="16" cy="8" r="4.6"/><circle cx="8" cy="16" r="4.6"/><circle cx="16" cy="16" r="4.6"/></g></svg>`;
+    // Our own link goes last in <head>, so the browser uses it over the default icon.
+    let link = document.getElementById('theme-icon');
+    if (!link) {
+      link = document.createElement('link');
+      link.id = 'theme-icon';
+      link.rel = 'icon';
+      link.type = 'image/svg+xml';
+    }
+    link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    document.head.appendChild(link);
   }, [S.theme, ready]);
 
   // Save on every change.
